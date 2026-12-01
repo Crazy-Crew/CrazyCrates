@@ -13,4 +13,4 @@ jobs:
       status: "beta"
 
     secrets:
-      webhook: ${{ secrets.CV_WEBHOOK }}
+      webhook: ${{ secrets.BUILD_WEBHOOK }}
