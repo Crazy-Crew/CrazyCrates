@@ -2,7 +2,6 @@ package com.badbones69.crazycrates.paper.commands;
 
 import com.badbones69.crazycrates.paper.api.CrazyCratesPaper;
 import com.badbones69.crazycrates.paper.api.objects.Crate;
-import com.badbones69.crazycrates.paper.api.objects.crates.CrateLocation;
 import com.badbones69.crazycrates.paper.commands.crates.types.admin.CommandVersion;
 import com.badbones69.crazycrates.paper.commands.crates.types.admin.crates.CommandAddItem;
 import com.badbones69.crazycrates.paper.commands.crates.types.admin.crates.CommandClaim;
@@ -53,6 +52,12 @@ public class CommandManager {
     public static void load() {
         new ArgumentRelations().build();
 
+        commandManager.registerStaticSuggestion(SuggestionKey.of("keys"), Arrays.asList("virtual", "v", "physical", "p"));
+        commandManager.registerStaticSuggestion(SuggestionKey.of("admin-keys"), Arrays.asList("virtual", "v", "physical", "p", "free", "f"));
+        commandManager.registerStaticSuggestion(SuggestionKey.of("numbers"), getIntegers());
+        commandManager.registerStaticSuggestion(SuggestionKey.of("doubles"), getDoubles());
+        commandManager.registerStaticSuggestion(SuggestionKey.of("migrators"), getTypes());
+
         commandManager.registerSuggestion(SuggestionKey.of("crates"), (_ -> {
             final List<String> crates = new ArrayList<>(crateManager.getCrateNames(true));
 
@@ -60,9 +65,6 @@ public class CommandManager {
 
             return crates;
         }));
-
-        commandManager.registerStaticSuggestion(SuggestionKey.of("keys"), Arrays.asList("virtual", "v", "physical", "p"));
-        commandManager.registerStaticSuggestion(SuggestionKey.of("admin-keys"), Arrays.asList("virtual", "v", "physical", "p", "free", "f"));
 
         commandManager.registerSuggestion(SuggestionKey.of("players"), (_) -> server.getOnlinePlayers().stream().map(Player::getName).toList());
 
@@ -90,42 +92,6 @@ public class CommandManager {
             }
 
             return tiers;
-        });
-
-        commandManager.registerSuggestion(SuggestionKey.of("numbers"), (_) -> {
-            final List<String> numbers = new ArrayList<>();
-
-            for (int i = 1; i <= 100; i++) numbers.add(String.valueOf(i));
-
-            return numbers;
-        });
-
-        commandManager.registerSuggestion(SuggestionKey.of("doubles"), (_) -> {
-            final List<String> numbers = new ArrayList<>();
-
-            int count = 0;
-
-            while (count <= 1000) {
-                double x = count / 10.0;
-
-                numbers.add(String.valueOf(x));
-
-                count++;
-            }
-
-            return numbers;
-        });
-
-        commandManager.registerSuggestion(SuggestionKey.of("migrators"), (_) -> {
-            final List<String> migrators = new ArrayList<>();
-
-            for (MigrationType value : MigrationType.values()) {
-                final String name = value.getName();
-
-                migrators.add(name);
-            }
-
-            return migrators;
         });
 
         commandManager.registerArgument(PlayerBuilder.class, (_, context) -> new PlayerBuilder(context));
@@ -161,5 +127,41 @@ public class CommandManager {
 
     public static @NotNull BukkitCommandManager<CommandSender> getCommandManager() {
         return commandManager;
+    }
+
+    public static List<String> getDoubles() {
+        final List<String> numbers = new ArrayList<>();
+
+        int count = 0;
+
+        while (count <= 1000) {
+            double x = count / 10.0;
+
+            numbers.add(String.valueOf(x));
+
+            count++;
+        }
+
+        return numbers;
+    }
+
+    public static List<String> getIntegers() {
+        final List<String> numbers = new ArrayList<>();
+
+        for (int i = 1; i <= 100; i++) numbers.add(String.valueOf(i));
+
+        return numbers;
+    }
+
+    public static List<String> getTypes() {
+        final List<String> migrators = new ArrayList<>();
+
+        for (MigrationType value : MigrationType.values()) {
+            final String name = value.getName();
+
+            migrators.add(name);
+        }
+
+        return migrators;
     }
 }
