@@ -4,6 +4,7 @@ import com.badbones69.crazycrates.paper.api.builders.gui.DynamicInventoryBuilder
 import com.badbones69.crazycrates.paper.api.objects.Crate;
 import com.badbones69.crazycrates.paper.api.objects.Tier;
 import com.badbones69.crazycrates.paper.api.objects.buttons.Button;
+import com.badbones69.crazycrates.paper.api.objects.items.DisplayItem;
 import com.ryderbelserion.fusion.paper.builders.gui.objects.GuiItem;
 import com.ryderbelserion.fusion.paper.builders.gui.objects.border.GuiFiller;
 import com.ryderbelserion.fusion.paper.builders.gui.types.paginated.PaginatedGui;
@@ -52,7 +53,13 @@ public class CratePreviewMenu extends DynamicInventoryBuilder {
         crate.getButtons().forEach((_, crateButton) -> {
             final Button button = crateButton.getButton();
 
-            button.getDisplayItem().addItem(this.player, this.gui, crateButton.getSlot(), _ -> button.execute(this.player, placeholders));
+            final DisplayItem item = button.getDisplayItem();
+
+            for (final int slot : crateButton.getSlots()) {
+                if (slot < 0) continue;
+
+                item.addItem(this.player, this.gui, slot, _ -> button.execute(this.player, placeholders));
+            }
         });
 
         crate.getPreviewItems(this.player, this.tier).forEach(itemStack -> this.gui.addPageItem(new GuiItem(itemStack)));

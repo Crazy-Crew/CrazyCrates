@@ -40,7 +40,7 @@ public class DatabaseKeys implements IPropertyHolder {
 
     @Comment({
             "Available Types:",
-            "  ⤷ sqlite (PREFERRED FOR SINGLE SERVER PERFORMANCE)",
+            "  ⤷ sqlite (preferred for single server performance, YAML is deprecated.)",
             "  ⤷ postgres (N/A)",
             "  ⤷ yaml (DEFAULT)"
     })

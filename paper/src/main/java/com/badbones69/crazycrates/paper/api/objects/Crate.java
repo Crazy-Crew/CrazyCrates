@@ -222,15 +222,19 @@ public class Crate {
 
                 if (id.isBlank()) continue;
 
-                final int slot = node.getInt("slot", -1);
+                final List<Integer> slots = new ArrayList<>();
 
-                if (slot < 0) continue;
+                if (node.isList("slot")) {
+                    slots.addAll(node.getIntegerList("slot"));
+                } else {
+                    slots.add(node.getInt("slot", -1));
+                }
 
                 final Optional<Button> index = this.buttonManager.getButton(id);
 
                 if (index.isEmpty()) continue;
 
-                this.buttons.put(buttonKey, new CrateButton(index.get(), slot));
+                this.buttons.put(buttonKey, new CrateButton(index.get(), slots));
             }
         }
 

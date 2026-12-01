@@ -281,7 +281,10 @@ Crate:
   buttons:
     "1":
       key: "redglass"
-      slot: 0
+      slot:
+        - 0
+        - 3
+        - 5
     "2":
       key: "redglass"
       slot: 9
