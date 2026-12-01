@@ -54,9 +54,10 @@ public class CommandManager {
 
         commandManager.registerStaticSuggestion(SuggestionKey.of("keys"), Arrays.asList("virtual", "v", "physical", "p"));
         commandManager.registerStaticSuggestion(SuggestionKey.of("admin-keys"), Arrays.asList("virtual", "v", "physical", "p", "free", "f"));
-        commandManager.registerStaticSuggestion(SuggestionKey.of("numbers"), getIntegers());
-        commandManager.registerStaticSuggestion(SuggestionKey.of("doubles"), getDoubles());
         commandManager.registerStaticSuggestion(SuggestionKey.of("migrators"), getTypes());
+
+        commandManager.registerSuggestion(SuggestionKey.of("numbers"), _ -> getIntegers());
+        commandManager.registerSuggestion(SuggestionKey.of("doubles"), _ -> getDoubles());
 
         commandManager.registerSuggestion(SuggestionKey.of("crates"), (_ -> {
             final List<String> crates = new ArrayList<>(crateManager.getCrateNames(true));
