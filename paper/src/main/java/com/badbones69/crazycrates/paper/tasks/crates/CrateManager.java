@@ -1064,7 +1064,7 @@ public class CrateManager {
 
                 case quad_crate, fire_cracker -> Optional.ofNullable(location).ifPresent(value -> {
                     if (this.holograms != null && crate.getHologram().isEnabled()) {
-                        getCrateLocation(value).ifPresent(crateLocation -> this.holograms.createHologram(value, crate, crateLocation.getID()));
+                        restoreHologram(value, crate);
                     }
                 });
 
@@ -1078,7 +1078,7 @@ public class CrateManager {
 
                     if (!isRunning) {
                         if (this.holograms != null && crate.getHologram().isEnabled()) {
-                            getCrateLocation(value).ifPresent(crateLocation -> this.holograms.createHologram(value, crate, crateLocation.getID()));
+                            restoreHologram(value, crate);
                         }
                     }
                 });
@@ -1100,6 +1100,21 @@ public class CrateManager {
         removeHands(player);
         removeSlot(player);
         removeTier(player);
+    }
+
+    private void restoreHologram(@NotNull final Location location, @NotNull final Crate crate) {
+        if (this.server.isOwnedByCurrentRegion(location)) {
+            getCrateLocation(location).ifPresent(crateLocation -> this.holograms.createHologram(location, crate, crateLocation.getID()));
+
+            return;
+        }
+
+        new FoliaScheduler(this.plugin, location) {
+            @Override
+            public void run() {
+                getCrateLocation(location).ifPresent(crateLocation -> holograms.createHologram(location, crate, crateLocation.getID()));
+            }
+        }.runNow();
     }
 
     public void endQuickCrate(@NotNull final Player player, @NotNull final Location location, @Nullable final Crate crate, final boolean isRunning) {
