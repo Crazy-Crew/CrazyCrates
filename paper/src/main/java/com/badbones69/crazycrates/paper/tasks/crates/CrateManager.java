@@ -673,9 +673,19 @@ public class CrateManager {
                     continue;
                 }
 
-                final ChunkCrate chunk = new ChunkCrate(new Location(optional.get(), location.getX(), location.getY(), location.getZ())).init(location.getId());
-                final Location value = chunk.getLocation();
-                final String id = chunk.getId();
+                final Location value = new Location(optional.get(), location.getX(), location.getY(), location.getZ());
+                final String id = location.getId();
+
+                if (this.server.isOwnedByCurrentRegion(value)) {
+                    new ChunkCrate(value).init(id);
+                } else {
+                    new FoliaScheduler(this.plugin, value) {
+                        @Override
+                        public void run() {
+                            new ChunkCrate(value).init(id);
+                        }
+                    }.runNow();
+                }
 
                 this.locations.put(id, new CrateLocation(id, crate, value)); // add to cache!
 
