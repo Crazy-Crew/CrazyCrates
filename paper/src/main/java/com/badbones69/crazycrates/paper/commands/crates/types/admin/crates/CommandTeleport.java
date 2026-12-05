@@ -37,9 +37,11 @@ public class CommandTeleport extends BaseCommand {
                     index.getZ()
             );
 
-            if (player.teleport(location.add(.5, 1, .5))) {
-                Message.crate_teleport_success.sendMessage(player, "{name}", index.getId());
-            }
+            player.teleportAsync(location.add(.5, 1, .5)).thenAccept(success -> {
+                if (success) {
+                    Message.crate_teleport_success.sendMessage(player, "{name}", index.getId());
+                }
+            });
         }, () -> Message.crate_teleport_failed.sendMessage(player, "{id}", id));
     }
 }

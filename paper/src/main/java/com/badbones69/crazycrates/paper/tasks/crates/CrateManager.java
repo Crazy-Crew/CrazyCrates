@@ -673,9 +673,19 @@ public class CrateManager {
                     continue;
                 }
 
-                final ChunkCrate chunk = new ChunkCrate(new Location(optional.get(), location.getX(), location.getY(), location.getZ())).init(location.getId());
-                final Location value = chunk.getLocation();
-                final String id = chunk.getId();
+                final Location value = new Location(optional.get(), location.getX(), location.getY(), location.getZ());
+                final String id = location.getId();
+
+                if (this.server.isOwnedByCurrentRegion(value)) {
+                    new ChunkCrate(value).init(id);
+                } else {
+                    new FoliaScheduler(this.plugin, value) {
+                        @Override
+                        public void run() {
+                            new ChunkCrate(value).init(id);
+                        }
+                    }.runNow();
+                }
 
                 this.locations.put(id, new CrateLocation(id, crate, value)); // add to cache!
 
@@ -1054,7 +1064,7 @@ public class CrateManager {
 
                 case quad_crate, fire_cracker -> Optional.ofNullable(location).ifPresent(value -> {
                     if (this.holograms != null && crate.getHologram().isEnabled()) {
-                        getCrateLocation(value).ifPresent(crateLocation -> this.holograms.createHologram(value, crate, crateLocation.getID()));
+                        restoreHologram(value, crate);
                     }
                 });
 
@@ -1068,7 +1078,7 @@ public class CrateManager {
 
                     if (!isRunning) {
                         if (this.holograms != null && crate.getHologram().isEnabled()) {
-                            getCrateLocation(value).ifPresent(crateLocation -> this.holograms.createHologram(value, crate, crateLocation.getID()));
+                            restoreHologram(value, crate);
                         }
                     }
                 });
@@ -1090,6 +1100,21 @@ public class CrateManager {
         removeHands(player);
         removeSlot(player);
         removeTier(player);
+    }
+
+    private void restoreHologram(@NotNull final Location location, @NotNull final Crate crate) {
+        if (this.server.isOwnedByCurrentRegion(location)) {
+            getCrateLocation(location).ifPresent(crateLocation -> this.holograms.createHologram(location, crate, crateLocation.getID()));
+
+            return;
+        }
+
+        new FoliaScheduler(this.plugin, location) {
+            @Override
+            public void run() {
+                getCrateLocation(location).ifPresent(crateLocation -> holograms.createHologram(location, crate, crateLocation.getID()));
+            }
+        }.runNow();
     }
 
     public void endQuickCrate(@NotNull final Player player, @NotNull final Location location, @Nullable final Crate crate, final boolean isRunning) {
