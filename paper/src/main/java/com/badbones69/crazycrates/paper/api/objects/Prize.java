@@ -14,8 +14,10 @@ import com.ryderbelserion.fusion.paper.FusionPaper;
 import com.ryderbelserion.fusion.paper.builders.items.ItemBuilder;
 import com.ryderbelserion.fusion.paper.builders.items.types.PatternBuilder;
 import com.ryderbelserion.fusion.paper.builders.items.types.PotionBuilder;
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Server;
@@ -140,7 +142,24 @@ public class Prize {
      * @return the name of the prize.
      */
     public @NotNull final String getPrizeName() {
-        return this.prizeName.isEmpty() ? "<lang:" + this.displayItem.getType().translationKey() + ">" : this.prizeName;
+        if (!this.prizeName.isEmpty()) {
+            return this.prizeName;
+        }
+
+        // custom items (e.g. Nexo or ItemsAdder) carry their own name, which their base material does not
+        final ItemStack itemStack = this.displayItem.getItemStack();
+
+        Component name = itemStack.getData(DataComponentTypes.CUSTOM_NAME);
+
+        if (name == null) {
+            name = itemStack.getData(DataComponentTypes.ITEM_NAME);
+        }
+
+        final String itemName = name == null ? "<lang:" + this.displayItem.getType().translationKey() + ">" : MiniMessage.miniMessage().serialize(name);
+
+        final int amount = itemStack.getAmount();
+
+        return amount > 1 ? amount + "x " + itemName : itemName;
     }
 
     public @NotNull final String getStrippedName() {
