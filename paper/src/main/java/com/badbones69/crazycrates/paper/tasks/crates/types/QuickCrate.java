@@ -140,6 +140,8 @@ public class QuickCrate extends CrateBuilder {
 
         this.cacheManager.removeActiveCrate(this.uuid);
 
+        this.crateManager.removeReward(this.uuid);
+
         addCrateTask(new FoliaScheduler(this.plugin, null, this.player) {
             @Override
             public void run() {

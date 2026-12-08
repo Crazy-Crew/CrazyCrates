@@ -8,6 +8,8 @@ import com.ryderbelserion.fusion.paper.FusionPaper;
 import com.ryderbelserion.fusion.paper.builders.folia.FoliaScheduler;
 import com.ryderbelserion.fusion.paper.builders.folia.Scheduler;
 import com.ryderbelserion.fusion.paper.builders.items.ItemBuilder;
+import io.papermc.paper.ServerBuildInfo;
+import net.kyori.adventure.key.Key;
 import org.bukkit.*;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemType;
@@ -62,17 +64,29 @@ public class MiscUtils {
 
     private static final Path dataPath = platform.getDataPath();
 
+    private static boolean isFolia() {
+        return ServerBuildInfo.buildInfo().isBrandCompatible(Key.key("papermc", "folia"));
+    }
+
     public static void sendCommand(@Nullable final CommandSender sender, @NotNull final String command, @NotNull final Map<String, String> placeholders) {
-        if (command.isEmpty()) return;
+        if (command.isEmpty()) {
+            return;
+        }
 
         final String result = fusion.parse(sender, command, placeholders);
 
-        new FoliaScheduler(plugin, Scheduler.global_scheduler) {
-            @Override
-            public void run() {
-                server.dispatchCommand(server.getConsoleSender(), result);
-            }
-        }.runNow();
+        if (isFolia()) {
+            new FoliaScheduler(plugin, Scheduler.global_scheduler) {
+                @Override
+                public void run() {
+                    server.dispatchCommand(server.getConsoleSender(), result);
+                }
+            }.runNow();
+
+            return;
+        }
+
+        server.dispatchCommand(server.getConsoleSender(), result);
     }
 
     public static @NotNull String location(@NotNull final Location location) {

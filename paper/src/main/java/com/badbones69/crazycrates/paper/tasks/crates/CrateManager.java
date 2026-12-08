@@ -1726,23 +1726,23 @@ public class CrateManager {
     }
 
     // QuickCrate/FireCracker
-    private final List<Entity> allRewards = new ArrayList<>();
-    private final Map<UUID, Entity> rewards = new HashMap<>();
+    private final Map<UUID, UUID> rewards = new HashMap<>();
 
     public void addReward(@NotNull final Player player, @NotNull final Entity entity) {
-        this.allRewards.add(entity);
-
-        this.rewards.put(player.getUniqueId(), entity);
+        this.rewards.put(player.getUniqueId(), entity.getUniqueId());
     }
 
     public void removeReward(@NotNull final Player player) {
         final UUID uuid = player.getUniqueId();
 
-        if (this.rewards.get(uuid) != null) {
-            this.allRewards.remove(this.rewards.get(uuid));
+        if (!this.rewards.containsKey(uuid)) {
+            return;
+        }
 
-            this.rewards.get(uuid).remove();
-            this.rewards.remove(uuid);
+        final Entity entity = this.server.getEntity(this.rewards.remove(uuid));
+
+        if (entity != null) {
+            entity.remove();
         }
     }
 
@@ -1761,7 +1761,31 @@ public class CrateManager {
      * Purge all rewards!
      */
     public void purgeRewards() {
-        if (!this.allRewards.isEmpty()) this.allRewards.stream().filter(Objects::nonNull).forEach(Entity::remove);
+        for (final UUID uuid : this.rewards.values()) {
+            final Entity entity = this.server.getEntity(uuid);
+
+            if (entity == null) {
+                continue;
+            }
+
+            entity.remove();
+        }
+
+        this.rewards.clear();
+    }
+
+    public void removeReward(final UUID uuid) {
+        final UUID reward = this.rewards.remove(uuid);
+
+        if (reward == null) {
+            return;
+        }
+
+        final Entity entity = this.server.getEntity(reward);
+
+        if (entity != null) {
+            entity.remove();
+        }
     }
 
     /**
