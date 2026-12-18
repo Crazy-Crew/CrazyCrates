@@ -1,4 +1,4 @@
-package us.crazycrew.crazycrates.api.config.impl.types.config.gui.beans;
+package us.crazycrew.crazycrates.api.config.types.config.gui.beans;
 
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Setting;

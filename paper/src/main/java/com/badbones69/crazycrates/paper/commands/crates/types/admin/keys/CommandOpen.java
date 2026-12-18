@@ -2,7 +2,7 @@ package com.badbones69.crazycrates.paper.commands.crates.types.admin.keys;
 
 import com.badbones69.crazycrates.paper.cache.enums.ActiveStatus;
 import com.badbones69.crazycrates.paper.cache.objects.ActiveCrate;
-import us.crazycrew.crazycrates.api.config.impl.types.config.crate.CrateKeys;
+import us.crazycrew.crazycrates.api.config.types.config.crate.CrateKeys;
 import us.crazycrew.crazycrates.api.enums.messages.Message;
 import com.badbones69.crazycrates.paper.api.PrizeManager;
 import com.badbones69.crazycrates.paper.api.objects.Crate;

@@ -12,7 +12,7 @@ val projectVersion = rootProject.property("api_version").toString()
 
 dependencies {
     compileOnly(libs.bundles.adventure)
-    compileOnly(libs.fusion.kyori)
+    compileOnly(libs.fusion.core)
 }
 
 java {

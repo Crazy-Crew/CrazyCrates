@@ -1,8 +1,8 @@
-package us.crazycrew.crazycrates.api.config.impl.types.config.gui;
+package us.crazycrew.crazycrates.api.config.types.config.gui;
 
 import org.jspecify.annotations.NonNull;
 import us.crazycrew.crazycrates.api.config.annotations.Comment;
-import us.crazycrew.crazycrates.api.config.impl.types.config.gui.beans.ButtonConfig;
+import us.crazycrew.crazycrates.api.config.types.config.gui.beans.ButtonConfig;
 import us.crazycrew.crazycrates.api.config.properties.builders.AliasBuilder;
 import us.crazycrew.crazycrates.api.config.properties.builders.CommentsBuilder;
 import us.crazycrew.crazycrates.api.config.properties.interfaces.IPropertyHolder;

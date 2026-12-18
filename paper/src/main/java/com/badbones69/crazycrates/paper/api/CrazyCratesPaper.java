@@ -40,7 +40,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.PluginManager;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
-import us.crazycrew.crazycrates.api.config.impl.types.config.RootKeys;
+import us.crazycrew.crazycrates.api.config.types.config.RootKeys;
 import us.crazycrew.crazycrates.api.enums.messages.Message;
 import java.nio.file.Path;
 import java.util.List;

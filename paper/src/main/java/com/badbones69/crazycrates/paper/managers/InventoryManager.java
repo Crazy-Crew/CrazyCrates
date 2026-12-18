@@ -2,9 +2,9 @@ package com.badbones69.crazycrates.paper.managers;
 
 import com.badbones69.crazycrates.paper.api.CrazyCratesPaper;
 import com.ryderbelserion.fusion.paper.builders.items.types.custom.CustomBuilder;
-import us.crazycrew.crazycrates.api.config.impl.ConfigManager;
-import us.crazycrew.crazycrates.api.config.impl.types.config.crate.CrateKeys;
-import us.crazycrew.crazycrates.api.config.impl.types.config.gui.GuiKeys;
+import us.crazycrew.crazycrates.api.config.ConfigManager;
+import us.crazycrew.crazycrates.api.config.types.config.crate.CrateKeys;
+import us.crazycrew.crazycrates.api.config.types.config.gui.GuiKeys;
 import us.crazycrew.crazycrates.api.config.properties.PropertyManager;
 import us.crazycrew.crazycrates.api.enums.messages.Message;
 import com.badbones69.crazycrates.paper.CrazyCrates;

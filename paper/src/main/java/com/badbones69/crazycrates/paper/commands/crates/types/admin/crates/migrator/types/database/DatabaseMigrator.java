@@ -8,7 +8,7 @@ import com.ryderbelserion.fusion.core.api.enums.Level;
 import net.kyori.adventure.key.Key;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
-import us.crazycrew.crazycrates.api.config.impl.types.config.DatabaseKeys;
+import us.crazycrew.crazycrates.api.config.types.config.DatabaseKeys;
 import us.crazycrew.crazycrates.api.enums.Files;
 import us.crazycrew.crazycrates.api.enums.messages.Message;
 import java.util.ArrayList;

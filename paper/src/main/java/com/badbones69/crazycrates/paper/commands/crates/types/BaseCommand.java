@@ -2,8 +2,8 @@ package com.badbones69.crazycrates.paper.commands.crates.types;
 
 import com.badbones69.crazycrates.paper.cache.CacheManager;
 import com.ryderbelserion.crazycrates.common.storage.holder.StorageHolder;
-import us.crazycrew.crazycrates.api.config.impl.ConfigManager;
-import us.crazycrew.crazycrates.api.config.impl.types.config.crate.CrateKeys;
+import us.crazycrew.crazycrates.api.config.ConfigManager;
+import us.crazycrew.crazycrates.api.config.types.config.crate.CrateKeys;
 import us.crazycrew.crazycrates.api.config.properties.PropertyManager;
 import us.crazycrew.crazycrates.api.enums.messages.Message;
 import com.badbones69.crazycrates.paper.CrazyCrates;

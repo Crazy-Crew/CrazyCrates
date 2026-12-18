@@ -7,9 +7,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import us.crazycrew.crazycrates.api.config.impl.types.config.gui.GuiKeys;
-import us.crazycrew.crazycrates.api.config.impl.types.config.gui.beans.ButtonConfig;
-import us.crazycrew.crazycrates.api.config.impl.types.config.gui.beans.ButtonPlacement;
+import us.crazycrew.crazycrates.api.config.types.config.gui.GuiKeys;
+import us.crazycrew.crazycrates.api.config.types.config.gui.beans.ButtonConfig;
+import us.crazycrew.crazycrates.api.config.types.config.gui.beans.ButtonPlacement;
 import java.util.function.Consumer;
 
 public abstract class DynamicInventoryBuilder extends InventoryBuilder {

@@ -1,4 +1,4 @@
-package us.crazycrew.crazycrates.api.config.impl.types.config.crate;
+package us.crazycrew.crazycrates.api.config.types.config.crate;
 
 import org.jspecify.annotations.NonNull;
 import us.crazycrew.crazycrates.api.config.annotations.Comment;

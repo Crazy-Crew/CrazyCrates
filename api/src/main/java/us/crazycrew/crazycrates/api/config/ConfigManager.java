@@ -1,15 +1,11 @@
-package us.crazycrew.crazycrates.api.config.impl;
+package us.crazycrew.crazycrates.api.config;
 
 import org.jspecify.annotations.NonNull;
-import org.spongepowered.configurate.loader.HeaderMode;
-import org.spongepowered.configurate.yaml.NodeStyle;
-import us.crazycrew.crazycrates.api.config.ConfigBuilder;
-import us.crazycrew.crazycrates.api.config.impl.types.config.DatabaseKeys;
-import us.crazycrew.crazycrates.api.config.impl.types.config.RootKeys;
-import us.crazycrew.crazycrates.api.config.impl.types.config.crate.CrateKeys;
-import us.crazycrew.crazycrates.api.config.impl.types.config.gui.GuiKeys;
-import us.crazycrew.crazycrates.api.config.impl.types.editor.EditorKeys;
-import us.crazycrew.crazycrates.api.config.properties.PropertyManager;
+import us.crazycrew.crazycrates.api.config.types.config.DatabaseKeys;
+import us.crazycrew.crazycrates.api.config.types.config.RootKeys;
+import us.crazycrew.crazycrates.api.config.types.config.crate.CrateKeys;
+import us.crazycrew.crazycrates.api.config.types.config.gui.GuiKeys;
+import us.crazycrew.crazycrates.api.config.types.editor.EditorKeys;
 import us.crazycrew.crazycrates.api.enums.Files;
 
 public final class ConfigManager {
