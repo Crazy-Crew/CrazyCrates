@@ -266,7 +266,7 @@ public class Crate {
 
         this.prizes = prizes;
 
-        this.sum = this.prizes.stream().filter(prize -> prize.getWeight() != -1).mapToDouble(Prize::getWeight).sum();
+        this.sum = this.prizes.stream().filter(prize -> prize.getWeight() > 0.0).mapToDouble(Prize::getWeight).sum();
 
         this.crateType = crateType;
         this.previewToggle = this.section.getBoolean("Preview.Toggle", false);
@@ -549,7 +549,7 @@ public class Crate {
     }
 
     private boolean validatePrize(@NotNull Player player, Prize prize) { // if this is true at any point, we should continue the loop
-        if (prize.getWeight() == -1) return true;
+        if (prize.getWeight() <= 0.0) return true;
 
         final int pulls = PrizeManager.getCurrentPulls(prize, this);
 
@@ -573,13 +573,11 @@ public class Crate {
      * @return {@link Prize}
      */
     private Prize getPrize(@NotNull final List<Prize> origin) {
-        double totalWeight = this.crateType == CrateType.casino || this.crateType == CrateType.cosmic ? origin.stream().filter(prize -> prize.getWeight() > 0.0).mapToDouble(Prize::getWeight).sum() : this.sum;
-
         final List<Prize> prizes = origin.stream().filter(prize -> prize.getWeight() > 0.0).toList();
 
         int index = 0;
 
-        for (double value = ThreadLocalRandom.current().nextDouble() * totalWeight; index < prizes.size() - 1; index++) {
+        for (double value = ThreadLocalRandom.current().nextDouble() * this.sum; index < prizes.size() - 1; index++) {
             final double weight = prizes.get(index).getWeight();
 
             value -= weight;
@@ -620,7 +618,7 @@ public class Crate {
         purge();
 
         // Add new prizes.
-        this.prizes.addAll(prizes.stream().filter(prize -> prize.getWeight() != -1).toList());
+        this.prizes.addAll(prizes.stream().filter(prize -> prize.getWeight() > 0.0).toList());
     }
 
     /**
