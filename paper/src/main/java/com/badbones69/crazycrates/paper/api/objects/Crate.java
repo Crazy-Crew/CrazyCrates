@@ -517,7 +517,7 @@ public class Crate {
      * @param player the player that will be winning the prize.
      * @return {@link Prize}
      */
-    public Prize pickPrize(@NotNull final Player player) {
+    public @Nullable Prize pickPrize(@NotNull final Player player) {
         final List<Prize> prizes = new ArrayList<>();
 
         for (final Prize prize : getPrizes()) {
@@ -536,7 +536,7 @@ public class Crate {
      * @param tier The tier you wish the prize to be from.
      * @return the winning prize based on the crate's tiers.
      */
-    public final Prize pickPrize(@NotNull final Player player, @NotNull final Tier tier) {
+    public @Nullable final Prize pickPrize(@NotNull final Player player, @NotNull final Tier tier) {
         final List<Prize> prizes = new ArrayList<>();
 
         for (final Prize prize : getPrizes()) {
@@ -572,12 +572,28 @@ public class Crate {
      * @param origin The prizes to check
      * @return {@link Prize}
      */
-    private Prize getPrize(@NotNull final List<Prize> origin) {
-        final List<Prize> prizes = origin.stream().filter(prize -> prize.getWeight() > 0.0).toList();
+    private @Nullable Prize getPrize(@NotNull final List<Prize> origin) {
+        return getPrize(origin, ThreadLocalRandom.current().nextDouble());
+    }
+
+    @Nullable Prize getPrize(@NotNull final List<Prize> origin, final double roll) {
+        final List<Prize> prizes = new ArrayList<>(origin.size());
+        double totalWeight = 0.0;
+
+        for (final Prize prize : origin) {
+            final double weight = prize.getWeight();
+
+            if (weight > 0.0 && Double.isFinite(weight)) {
+                prizes.add(prize);
+                totalWeight += weight;
+            }
+        }
+
+        if (prizes.isEmpty() || totalWeight <= 0.0 || !Double.isFinite(totalWeight)) return null;
 
         int index = 0;
 
-        for (double value = ThreadLocalRandom.current().nextDouble() * this.sum; index < prizes.size() - 1; index++) {
+        for (double value = roll * totalWeight; index < prizes.size() - 1; index++) {
             final double weight = prizes.get(index).getWeight();
 
             value -= weight;
@@ -595,6 +611,8 @@ public class Crate {
      * @return the chance
      */
     public double getChance(final double weight) {
+        if (this.sum <= 0.0 || weight <= 0.0) return 0.0;
+
         return (weight / this.sum) * 100D;
     }
 
@@ -605,6 +623,8 @@ public class Crate {
      * @return the chance
      */
     public double getTierChance(final double weight) {
+        if (this.tierSum <= 0.0 || weight <= 0.0) return 0.0;
+
         return (weight / this.tierSum) * 100D;
     }
 
@@ -619,6 +639,8 @@ public class Crate {
 
         // Add new prizes.
         this.prizes.addAll(prizes.stream().filter(prize -> prize.getWeight() > 0.0).toList());
+
+        this.sum = this.prizes.stream().mapToDouble(Prize::getWeight).sum();
     }
 
     /**
@@ -626,6 +648,7 @@ public class Crate {
      */
     public void purge() {
         this.prizes.clear();
+        this.sum = 0;
     }
 
     public final boolean isCyclePermissionToggle() {
